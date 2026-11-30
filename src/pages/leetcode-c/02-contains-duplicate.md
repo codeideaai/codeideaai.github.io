@@ -10,7 +10,57 @@ description: 布尔值、qsort 与比较函数
 
 ## 本篇会用到的 C 写法
 
-C17 中的 `bool`、`true` 和 `false` 来自 `<stdbool.h>`。`qsort()` 接收数组首地址、元素个数、每个元素占用的字节数和比较函数。比较函数接收两个 `const void *`，把它们当作指向整数的只读指针后，就可以用 `*` 读取数值。
+下面每个小例子都可以单独保存为 `demo.c`，用 `cc -std=c17 -Wall -Wextra -Werror demo.c -o demo && ./demo` 运行。
+
+### 用 bool 保存比较结果
+
+`<stdbool.h>` 提供 `bool`、`true` 和 `false`。`==` 比较两个值，结果可以直接保存在布尔变量里。
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+int main(void) {
+    int values[] = {4, 4};
+    bool same = values[0] == values[1];
+    puts(same ? "相等" : "不同");
+    return 0;
+}
+```
+
+运行结果
+
+```text
+相等
+```
+
+### 给 qsort 传一个比较函数
+
+`qsort()` 依次接收数组、元素个数、单个元素的字节数和比较函数。库会把两个元素的地址传给比较函数。先用 `const int *` 接收地址，再用 `*` 读取整数。返回负数、零、正数分别表示左边更小、相等、更大。
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+static int compare(const void *left, const void *right) {
+    const int *a = left;
+    const int *b = right;
+    return (*a > *b) - (*a < *b);
+}
+
+int main(void) {
+    int values[] = {5, -1, 2};
+    qsort(values, 3, sizeof values[0], compare);
+    printf("%d %d %d\n", values[0], values[1], values[2]);
+    return 0;
+}
+```
+
+运行结果
+
+```text
+-1 2 5
+```
 
 ## 题意与思路
 

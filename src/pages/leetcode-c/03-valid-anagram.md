@@ -10,7 +10,55 @@ description: 字符数组、字符串结束符与计数
 
 ## 本篇会用到的 C 写法
 
-C 字符串以 `\0` 结尾。`s[i] != '\0'` 表示还没读到末尾。`int counts[26] = {0};` 把全部计数初始化为 0。在 LeetCode 使用的 ASCII 环境中，`s[i] - 'a'` 把小写字母映射为 0 到 25 的下标。
+下面每个小例子都可以单独保存为 `demo.c`，用 `cc -std=c17 -Wall -Wextra -Werror demo.c -o demo && ./demo` 运行。
+
+### 遇到字符串的结束符就停下
+
+`char word[] = "tea"` 会存入三个字母和一个结束符 `\0`。`size_t` 适合记录长度和下标。循环每次先检查当前字符，到结束符时退出。
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    char word[] = "tea";
+    size_t i = 0;
+    while (word[i] != '\0') {
+        ++i;
+    }
+    printf("%zu %zu\n", i, sizeof word);
+    return 0;
+}
+```
+
+运行结果
+
+```text
+3 4
+```
+
+### 把字母映射到计数数组
+
+在题目使用的 ASCII 环境里，小写字母连续排列，`'b' - 'a'` 等于 1。`int counts[26] = {0}` 将每项初始化为零。每读到一个字母，就给对应项加一。
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int counts[26] = {0};
+    char word[] = "aba";
+    for (size_t i = 0; word[i] != '\0'; ++i) {
+        ++counts[word[i] - 'a'];
+    }
+    printf("%d %d %d\n", counts[0], counts[1], counts[2]);
+    return 0;
+}
+```
+
+运行结果
+
+```text
+2 1 0
+```
 
 ## 题意与思路
 
