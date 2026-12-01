@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/SeriesPage.astro
 title: 边刷 LeetCode，边学 C 语言
-description: 用四道 LeetCode 题练习 C 的指针、数组、字符串和内存管理。
+description: 用五道 LeetCode 题练习 C 的指针、数组、字符串和内存管理。
 ---
 
 # 边刷 LeetCode，边学 C 语言
@@ -20,6 +20,7 @@ description: 用四道 LeetCode 题练习 C 的指针、数组、字符串和内
 | [02 · 存在重复元素](./02-contains-duplicate/) | `qsort()`、比较函数、布尔值 | 给整数数组排序，通过相邻元素判断是否有重复值 |
 | [03 · 有效的字母异位词](./03-valid-anagram/) | 字符串结束符、字符下标、计数数组 | 用 26 个计数判断两个单词的字母和出现次数是否相同 |
 | [04 · 有效的括号](./04-valid-parentheses/) | 字符数组作栈、栈顶下标、短路求值 | 检查括号的嵌套顺序，识别多余或缺失的右括号 |
+| [05 · 移动零](./05-move-zeroes/) | 数组下标、指针参数、双指针 | 原地移动零并保持其余元素的相对顺序 |
 
 ## 每篇怎么练
 
