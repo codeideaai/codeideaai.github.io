@@ -22,6 +22,23 @@ description: 用 LeetCode 题目练习 Python，从列表、循环和字典开�
 | [04 · 有效的括号](./04-valid-parentheses/) | 列表作栈、`append()`、`pop()`、短路求值 | 判断括号是否按正确顺序闭合 |
 | [05 · 移动零](./05-move-zeroes/) | 列表元素赋值、双指针 | 原地移动零并保持其余元素的相对顺序 |
 
+## 后续选题计划
+
+下表链接指向 LeetCode 原题。第 06～15 篇正文待写。
+
+| 篇目 | Python 写法 | 刷完可以验证什么 |
+| --- | --- | --- |
+| 06 · [二分查找（704）](https://leetcode.com/problems/binary-search/) | `while`、`//` 整除 | 在有序数组中定位目标，处理目标缺失的情况 |
+| 07 · [反转字符串（344）](https://leetcode.com/problems/reverse-string/) | 多变量赋值交换列表元素 | 从两端交换字符，原地反转奇数或偶数长度的输入 |
+| 08 · [合并两个有序数组（88）](https://leetcode.com/problems/merge-sorted-array/) | 倒序写入、列表下标 | 从尾部合并，避免覆盖还没读取的值 |
+| 09 · [字符串中的第一个唯一字符（387）](https://leetcode.com/problems/first-unique-character-in-a-string/) | `Counter` 配合 `enumerate()` | 先计数再按输入顺序找出首个只出现一次的字符 |
+| 10 · [子数组最大平均数 I（643）](https://leetcode.com/problems/maximum-average-subarray-i/) | 窗口和、`max()`、浮点除法 | 滑动固定长度的窗口，处理全负数输入 |
+| 11 · [反转链表（206）](https://leetcode.com/problems/reverse-linked-list/) | 对象引用、`.next`、`None` | 保存后继节点，逐个反转链接 |
+| 12 · [合并两个有序链表（21）](https://leetcode.com/problems/merge-two-sorted-lists/) | 哨兵节点、更新尾节点引用 | 按顺序连接节点，并接上剩余链表 |
+| 13 · [二叉树的最大深度（104）](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | 递归函数、空节点返回值 | 由左右子树的深度算出整棵树的深度 |
+| 14 · [二叉树的层序遍历（102）](https://leetcode.com/problems/binary-tree-level-order-traversal/) | `deque.popleft()`、嵌套列表 | 以当前队列长度划分每一层 |
+| 15 · [爬楼梯（70）](https://leetcode.com/problems/climbing-stairs/) | 双变量赋值、滚动更新 | 用两个数保存前两级的走法数 |
+
 ## 每篇怎么练
 
 1. 先运行文章开头的 Python 小例子，改一组输入看看输出怎么变。
