@@ -75,7 +75,7 @@ export const BLOG_REPOSITORIES = [
 		name: 'C',
 		title: '边刷 LeetCode，边学 C 语言',
 		tagline: 'LeetCode with C',
-		description: '用五道题练习指针、数组、字符串和内存管理，每篇附 C17 解法与测试。',
+		description: '15 道 LeetCode 选题，从数组和指针逐步学到链表与树。已发布章节附 C17 解法与测试。',
 		href: `${base}/leetcode-c/`,
 		accent: 'c',
 	},

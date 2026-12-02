@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/SeriesPage.astro
 title: 边刷 LeetCode，边学 C 语言
-description: 用五道 LeetCode 题练习 C 的指针、数组、字符串和内存管理。
+description: 15 道 LeetCode 选题，从数组和指针逐步学到链表与树。已发布章节附 C17 解法与测试。
 ---
 
 # 边刷 LeetCode，边学 C 语言
