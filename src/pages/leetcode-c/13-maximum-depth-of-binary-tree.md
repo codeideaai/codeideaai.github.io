@@ -1,0 +1,98 @@
+---
+layout: ../../layouts/SeriesPage.astro
+title: 13 · 二叉树的最大深度
+description: C 解题笔记，记录通往最深叶子的路径。附语法示例、完整解法与本地测试。
+---
+
+# 13 · 二叉树的最大深度
+
+[返回专栏目录](../) · [同题 Python 版](../../leetcode-python/13-maximum-depth-of-binary-tree/)
+
+## 本篇会用到的 C 写法
+
+### 递归调用怎样返回
+
+下面的函数每次把参数减一，遇到 0 就返回。调用从 2 走到 0，随后两次返回各加一。对树而言，空指针承担相同的终止作用。递归调用占用调用栈，极深的树会增加栈空间需求。
+
+```c
+#include <stdio.h>
+
+static int steps(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return 1 + steps(n - 1);
+}
+
+int main(void) {
+    printf("%d\n", steps(2));
+    return 0;
+}
+```
+
+单独保存为 `demo.c`，运行 `cc -std=c17 -Wall -Wextra -Werror demo.c -o demo && ./demo`，可以看到下面的输出。
+
+```text
+2
+```
+
+## 题意
+
+求从根到最远叶子路径上的节点数。空树深度为 0，只有根节点时深度为 1。[LeetCode 第 104 题](https://leetcode.com/problems/maximum-depth-of-binary-tree/)
+
+## 记录通往最深叶子的路径
+
+假设根为 8，左孩子为 4，右孩子为 9，4 还有一个孩子 2。左子树深度为 2，右子树为 1，加上根得到 3。沿一条路径向下走时，每经过一个孩子，深度就加一。
+
+时间复杂度为 O(n)，深度优先遍历额外空间 O(h)，h 为树高。
+
+## 本地运行前先定义节点
+
+LeetCode 已提供 `TreeNode`。在本地新建 `solution.c`，先写入以下定义，再追加解法和测试。提交时只复制下一节的解法。
+
+```c
+struct TreeNode {
+    int val;
+    struct TreeNode *left;
+    struct TreeNode *right;
+};
+```
+
+## 可提交的 C 解法
+
+```c
+#include <stddef.h>
+
+int maxDepth(struct TreeNode *root) {
+    if (root == NULL) {
+        return 0;
+    }
+    int left = maxDepth(root->left);
+    int right = maxDepth(root->right);
+    return 1 + (left > right ? left : right);
+}
+```
+
+## 在本地运行
+
+把上面的解法和下面的测试依次追加到节点定义后面。运行 `cc -std=c17 -Wall -Wextra -Werror solution.c -o solution && ./solution`，所有断言通过时程序正常退出。
+
+```c
+#include <assert.h>
+
+int main(void) {
+    struct TreeNode leaf = {2, NULL, NULL};
+    struct TreeNode left = {4, &leaf, NULL}, right = {9, NULL, NULL};
+    struct TreeNode root = {8, &left, &right};
+    assert(maxDepth(&root) == 3);
+    assert(maxDepth(NULL) == 0);
+    assert(maxDepth(&leaf) == 1);
+    return 0;
+}
+```
+
+## 动手练习
+
+给根节点再加一条更短的分支，观察为什么节点总数增加了，最大深度却没有变化。
+
+[回读 · 合并两个有序链表](../12-merge-two-sorted-lists/) · [继续阅读 · 二叉树的层序遍历](../14-binary-tree-level-order-traversal/)
