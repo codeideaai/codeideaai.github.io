@@ -47,7 +47,50 @@ print(counts == Counter("ocaco"))  # True
 
 ## 题意
 
-给定两个只含小写英文字母的字符串 `s` 和 `t`，判断能否把 `s` 的字母重新排列成 `t`。例如 `"aabc"` 和 `"caba"` 可以互相重排，`"aabc"` 和 `"abbc"` 则不行。[LeetCode 第 242 题](https://leetcode.com/problems/valid-anagram/)
+给定两个字符串 s 和 t，判断能否把 s 的所有字符重新排列成 t。每个字符都要恰好用一次，满足条件返回真，否则返回假。
+
+### 示例 1
+
+**输入**　`s = "anagram", t = "nagaram"`
+
+**输出**　`true`
+
+**解释**　两边各有三个 a、一个 n、一个 g、一个 r 和一个 m，调整顺序即可。
+
+### 示例 2
+
+**输入**　`s = "rat", t = "car"`
+
+**输出**　`false`
+
+**解释**　第一个字符串里的 t 在第二个中没有出现，第二个还多了一个 c。
+
+### 提示
+
+- `1 ≤ s.length, t.length ≤ 5 × 10⁴`
+- 两个字符串都只包含小写英文字母。
+
+### 进阶
+
+如果字符串包含 Unicode 字符，你会怎样调整统计字符次数的方法？
+
+### 补充示例 1
+
+**输入**　`s = "aabc", t = "caba"`
+
+**输出**　`True`
+
+**解释**　两边都有两个 a、一个 b 和一个 c。
+
+### 补充示例 2
+
+**输入**　`s = "aabc", t = "abbc"`
+
+**输出**　`False`
+
+**解释**　虽然字母种类相同，但 a 和 b 的次数不同。
+
+[LeetCode 第 242 题](https://leetcode.com/problems/valid-anagram/)
 
 ## 解法一 · 手动统计字符频次
 
